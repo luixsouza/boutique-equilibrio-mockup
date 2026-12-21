@@ -166,8 +166,8 @@ function admin() {
 
 function counts() {
   const n = bag.reduce((s, i) => s + i.q, 0);
-  $('#nbag').textContent = n ? `(${n})` : '';
-  $('#nfav').textContent = favs.length ? `(${favs.length})` : '';
+  document.querySelectorAll('.nbag').forEach(e => e.textContent = n ? `(${n})` : '');
+  document.querySelectorAll('.nfav').forEach(e => e.textContent = favs.length ? `(${favs.length})` : '');
   document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
 }
 
@@ -178,6 +178,15 @@ function drawer(open) {
     ${bag.length ? bag.map((i, k) => `<div class="item"><img src="${byId(i.id).imgs[0]}" alt=""><div>${byId(i.id).name}<br>Tamanho ${i.size}, quantidade ${i.q}<br><span class="price">${price(byId(i.id).price)}</span><br><button data-rm="${k}">Remover</button></div></div>`).join('')
       + `<div class="total"><span>Total</span><span>${total()}</span></div><a class="btn" href="#/checkout" data-close>Finalizar pedido</a>`
       : `<p>Sua sacola está vazia.</p><a class="btn" href="#/loja" data-close>Ver a loja</a>`}`;
+  d.querySelector('button').focus();
+}
+
+function menu() {
+  const d = $('#drawer'); d.hidden = false; $('#scrim').hidden = false;
+  d.innerHTML = `<header><h2>Menu</h2><button class="link" data-close>Fechar</button></header>
+    <nav class="mnav"><a href="#/loja" data-close>Todas as peças</a>${CATS.map(c => `<a href="#/loja/${encodeURIComponent(c)}" data-close>${c}</a>`).join('')}<a href="#/como-comprar" data-close>Como comprar</a></nav>
+    <a class="btn" data-wa="Olá! Vim pelo site." href="#" data-close>Falar no WhatsApp</a>`;
+  counts();
   d.querySelector('button').focus();
 }
 
@@ -194,7 +203,7 @@ function render(scroll = true) {
 }
 
 addEventListener('click', e => {
-  const t = e.target.closest('[data-fav],[data-img],[data-size],[data-add],[data-rm],[data-close],#openBag,#scrim');
+  const t = e.target.closest('[data-fav],[data-img],[data-size],[data-add],[data-rm],[data-close],[data-bag],[data-menu],#scrim');
   if (!t) return;
   const d = t.dataset;
   if (d.fav) {
@@ -215,7 +224,8 @@ addEventListener('click', e => {
   } else if (d.rm !== undefined) {
     bag.splice(+d.rm, 1); save('eq-bag', bag); counts(); drawer(true);
     if (location.hash === '#/checkout') render(false);
-  } else if (t.id === 'openBag') drawer(true);
+  } else if (d.bag !== undefined) drawer(true);
+  else if (d.menu !== undefined) menu();
   else drawer(false);
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') drawer(false); });

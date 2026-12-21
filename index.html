@@ -13,18 +13,23 @@
 <a class="skip" href="#app">Ir para o conteúdo</a>
 <p class="notice">Curadoria de fim de ano: o vermelho em destaque na loja de Inhumas</p>
 <header class="top">
-  <nav class="left" aria-label="Principal">
-    <a href="#/loja">Loja</a>
-    <a href="#/loja/Vestidos">Vestidos</a>
-    <a href="#/loja/Conjuntos">Conjuntos</a>
-    <a href="#/como-comprar">Como comprar</a>
-  </nav>
   <a class="brand" href="#/"><img src="assets/logo.png" alt="Boutique Equilíbrio, sensivelmente feminina"></a>
+  <nav class="left" aria-label="Principal">
+    <div class="dd"><button type="button" aria-haspopup="true">Peças <i aria-hidden="true"></i></button><div class="menu"><a href="#/loja">Todas as peças</a><a href="#/loja/Vestidos">Vestidos</a><a href="#/loja/Conjuntos">Conjuntos</a><a href="#/loja/Blusas">Blusas</a><a href="#/loja/Cal%C3%A7as%20e%20jeans">Calças e jeans</a><a href="#/loja/Festa">Festa</a></div></div>
+    <div class="dd"><button type="button" aria-haspopup="true">Ajuda <i aria-hidden="true"></i></button><div class="menu"><a href="#/como-comprar">Como comprar</a><a data-wa="Olá! Vim pelo site." href="#">Falar no WhatsApp</a></div></div>
+  </nav>
   <div class="right">
-    <a href="#/favoritos">Favoritos <span id="nfav"></span></a>
-    <button class="link" id="openBag">Sacola <span id="nbag"></span></button>
+    <a href="#/favoritos">Favoritos <span class="nfav"></span></a>
+    <button class="link" data-bag>Sacola <span class="nbag"></span></button>
   </div>
 </header>
+<nav class="tabs" aria-label="Navegação">
+  <a href="#/">Início</a>
+  <a href="#/loja">Peças</a>
+  <a href="#/favoritos">Favoritos <span class="nfav"></span></a>
+  <button type="button" data-bag>Sacola <span class="nbag"></span></button>
+  <button type="button" data-menu>Menu</button>
+</nav>
 
 <main id="app" tabindex="-1"></main>
 
