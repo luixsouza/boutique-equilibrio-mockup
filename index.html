@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Boutique Equilíbrio</title>
+<link rel="icon" href="assets/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#app">Ir para o conteúdo</a>
+<p class="notice">Curadoria de fim de ano: o vermelho em destaque na loja de Inhumas</p>
+<header class="top">
+  <nav class="left" aria-label="Principal">
+    <a href="#/loja">Loja</a>
+    <a href="#/loja/Vestidos">Vestidos</a>
+    <a href="#/loja/Conjuntos">Conjuntos</a>
+    <a href="#/como-comprar">Como comprar</a>
+  </nav>
+  <a class="brand" href="#/"><img src="assets/logo.png" alt="Boutique Equilíbrio, sensivelmente feminina"></a>
+  <div class="right">
+    <a href="#/favoritos">Favoritos <span id="nfav"></span></a>
+    <button class="link" id="openBag">Sacola <span id="nbag"></span></button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer>
+  <div><img src="assets/logo.png" alt="Boutique Equilíbrio"><p>Curadoria de moda feminina e marcas selecionadas. Para mulheres que fazem da elegância sua assinatura.</p></div>
+  <div><h3>Atendimento</h3><a data-wa="Olá! Vim pelo site." href="#">WhatsApp (62) 98577-1712</a><a href="https://www.instagram.com/boutiqueequilibrio1/" target="_blank" rel="noopener">@boutiqueequilibrio1</a><span>Inhumas, Goiás</span></div>
+  <div><h3>Navegar</h3><a href="#/loja">Todas as peças</a><a href="#/como-comprar">Como comprar</a><a href="#/painel">Painel da loja</a></div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Sacola" hidden></aside>
+<div class="toast" id="toast" role="status"></div>
+<div class="mock">
+  <span>Proposta para aprovação, não é o site oficial</span>
+  <label><input type="checkbox" id="priceToggle"> Ver preços de exemplo</label>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
