@@ -365,3 +365,19 @@ main>.crumbs{padding:22px var(--pad) 0;margin:0}
 .seals{list-style:none;padding:0;margin:6px 0 8px;display:grid;gap:6px;max-width:260px}
 .seals li{border:1px solid var(--line);background:var(--white);padding:8px 12px;font-size:12.5px;line-height:1.3;color:var(--soft)}
 .seals b{display:block;font-weight:500;color:var(--ink)}
+
+.pay svg{width:64px;height:36px;padding:0 4px}
+footer .secband{grid-column:1/-1;border-top:1px solid var(--line);padding-top:28px}
+footer .secband h3{margin-bottom:12px}
+.secband .seals{max-width:none;grid-template-columns:repeat(4,1fr);gap:12px;margin:0}
+.secband .seals li,.secband .seals a{display:flex;align-items:center;gap:12px;min-height:56px;height:100%}
+.secband .seals li{padding:10px 16px}
+.secband .seals a{border:1px solid var(--line);background:var(--white);padding:10px 16px;color:var(--soft);font-size:12.5px;line-height:1.3}
+.secband .seals a:hover{border-color:var(--ink)}
+.secband .ic{font-size:20px;flex:none}
+@media(max-width:980px){.secband .seals{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.secband .seals{grid-template-columns:1fr}}
+
+.secband .seals li:has(a){padding:0;border:0;background:none}
+.secband .seals li:has(a) a{width:100%}
+.secband .seals b{display:block;font-weight:500;color:var(--ink);font-size:13px}
