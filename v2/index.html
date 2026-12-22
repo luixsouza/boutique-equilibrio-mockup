@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Boutique Equilíbrio</title>
+<link rel="icon" href="../assets/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#app">Ir para o conteúdo</a>
+
+<div class="announce" id="announce" aria-live="polite">
+  <button type="button" data-ann="-1" aria-label="Aviso anterior">‹</button>
+  <p id="annText"></p>
+  <button type="button" data-ann="1" aria-label="Próximo aviso">›</button>
+</div>
+
+<div class="util">
+  <nav aria-label="Institucional">
+    <a href="#/info/como-comprar">Como comprar</a>
+    <a href="#/info/trocas">Trocas e devoluções</a>
+    <a href="#/info/perguntas">Perguntas frequentes</a>
+    <a href="#/info/pagamento">Pagamento</a>
+    <a href="#/info/frete">Descontos e frete</a>
+    <a href="#/contato">Contato</a>
+  </nav>
+</div>
+
+<header class="top">
+  <div class="row1">
+    <button class="icon burger" type="button" data-open="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="#/"><img src="../assets/logo.png" alt="Boutique Equilíbrio, sensivelmente feminina"></a>
+    <form class="search" id="searchForm" role="search">
+      <input type="search" id="q" placeholder="O que você está buscando?" aria-label="Buscar" autocomplete="off">
+      <button aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      <div class="suggest" id="suggest" hidden></div>
+    </form>
+    <div class="acts">
+      <button type="button" class="act help" data-open="contact"><svg viewBox="0 0 24 24"><path d="M5 13v-1a7 7 0 0 1 14 0v1M5 13h2v4H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Zm14 0h-2v4h2a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1Zm-1 4c0 2-2 3-5 3"/></svg><span>Central de<br><b>Atendimento</b></span></button>
+      <a class="act login" href="#/conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.5-3.5 3.2-5.5 7-5.5s6.5 2 7 5.5"/></svg><span id="who">Olá, <b>entre</b> ou <b>cadastre-se</b></span></a>
+      <a class="act fav-link" href="#/favoritos" aria-label="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.400-7.500 10-7.500 10Z"/></svg><i class="nfav"></i></a>
+      <button type="button" class="act" data-open="bag" aria-label="Sacola"><svg viewBox="0 0 24 24"><path d="M5.500 8h13l-1 12h-11l-1-12ZM9 10V7a3 3 0 0 1 6 0v3"/></svg><i class="nbag"></i></button>
+    </div>
+  </div>
+  <nav class="main" id="mainNav" aria-label="Principal"></nav>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<section class="news">
+  <div><h3>Receba nossas novidades</h3><p>Lançamentos, campanhas e <b>5% off na primeira compra</b> com o cupom PRIMEIRACOMPRA.</p></div>
+  <form id="newsForm"><input type="email" required placeholder="Seu e-mail" aria-label="Seu e-mail"><button class="btn">Quero receber</button></form>
+</section>
+
+<footer id="footer"></footer>
+
+<nav class="tabs" aria-label="Navegação">
+  <a href="#/" data-tab="">Início</a>
+  <a href="#/loja" data-tab="loja">Peças</a>
+  <a href="#/favoritos" data-tab="favoritos">Favoritos <i class="nfav"></i></a>
+  <button type="button" data-open="bag">Sacola <i class="nbag"></i></button>
+  <a href="#/conta" data-tab="conta">Conta</a>
+</nav>
+
+<a class="wa" data-wa="Olá! Vim pelo site e quero atendimento." href="#" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></a>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel right" id="bagPanel" aria-label="Sacola" hidden></aside>
+<aside class="panel left" id="menuPanel" aria-label="Menu" hidden></aside>
+<aside class="panel left" id="filterPanel" aria-label="Filtros" hidden></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" hidden></div>
+<div class="cookie" id="cookie" hidden><p>Usamos cookies para melhorar sua experiência. Saiba mais na <a href="#/info/privacidade">Política de privacidade</a>.</p><button class="btn" data-cookie>Aceitar e fechar</button></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="mock"><span>Proposta para aprovação, não é o site oficial. Preços, estoque, cores e textos são exemplos.</span></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
